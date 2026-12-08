@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Store Sparepart &amp; General</title>
+<title>ScanLoc Sparepart &amp; General</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -14,10 +14,15 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,"Segoe UI",system-ui,sans-serif}
 header h1 small{color:#d5dffa;font-size:13px;font-weight:400;margin-top:3px}header{background:var(--main);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
 header h1{font-size:21px;line-height:1.1;font-weight:700;margin:0;flex:1}header button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
-nav{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav button{flex:1 0 auto;padding:13px 14px;border:0;background:none;font:inherit;font-size:14px;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}
-nav button.on{color:var(--main);border-color:var(--main);font-weight:700}
-main{max-width:760px;margin:auto;padding:16px 16px 90px}main.lebar{max-width:1060px}
+nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;border:0;border-top:4px solid transparent;margin-top:-1px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ink);font-weight:600;border-top-color:var(--pink)}nav button.on svg{color:var(--pink)}
+.acc{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.acc>summary{display:flex;align-items:center;padding:16px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:after{content:"";width:9px;height:9px;margin:0 6px 6px auto;border:solid var(--main);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.acc[open]>summary:after{transform:rotate(225deg);margin:6px 6px 0 auto}
+.acc>div{padding:0 14px 14px}.acc>div .card{margin-bottom:12px}.acc>div>.card:last-child{margin-bottom:0}
+main{max-width:760px;margin:auto;padding:16px 16px 120px}main.lebar{max-width:1060px}
 section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;min-width:0}
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.kecil{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
@@ -25,7 +30,7 @@ section{display:none}section.on{display:block}
 h2{font-size:19px;margin:0 0 10px;font-weight:700}h3{font-size:13px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.m{font-family:var(--mono);font-weight:500;font-size:.93em}.tag{display:inline-block;margin:6px 0 2px;padding:4px 10px;border:2px solid var(--main);border-radius:6px;background:var(--soft);color:var(--main);font:700 20px var(--mono)}
 label{display:block;margin:12px 0 4px;font-weight:600}label small{display:inline;font-weight:400}
 input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;min-width:0;color:inherit}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--main);outline-offset:1px}
+input[readonly]{background:var(--soft)}input:focus,select:focus,button:focus-visible{outline:2px solid var(--main);outline-offset:1px}
 .row{display:flex;gap:8px;align-items:center}.row>input{flex:1}
 .b{padding:10px 14px;border:0;border-radius:10px;background:var(--pink);color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .b.g{background:var(--soft);color:var(--main)}.b.r{background:#fad6cf;color:var(--bad)}.b:disabled{opacity:.45;cursor:default}.full{width:100%;margin-top:14px;padding:14px;font-size:17px}
@@ -46,7 +51,7 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 .rak button{width:48px;height:40px;border:1px solid var(--line);border-radius:5px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
 .rak button:disabled{background:#eef1f6;border-style:dashed;cursor:default}
 .rak button.hi{background:var(--hi);border-color:var(--hi);color:#fff;font-weight:700}
-#msg{position:fixed;left:12px;right:12px;bottom:12px;max-width:620px;margin:auto;padding:13px;border-radius:8px;color:#fff;display:none;z-index:40}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:620px;margin:auto;padding:13px;border-radius:8px;color:#fff;display:none;z-index:40}
 #scan{position:fixed;inset:0;background:#000d;display:none;z-index:30;padding:16px}#scan>div{background:#fff;border-radius:10px;padding:12px;max-width:420px;margin:40px auto}
 #login{max-width:360px;margin:12vh auto;padding:16px}
 .hide{display:none!important}
@@ -70,19 +75,18 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 </head>
 <body>
 <form id="login" class="card">
- <h2>Store Sparepart &amp; General</h2>
+ <h2>ScanLoc</h2><small>Sparepart &amp; General</small>
  <label for="l_nama">Nama operator</label><input id="l_nama" list="l_list" autocomplete="username" required><datalist id="l_list"></datalist>
  <label for="l_pw">Password</label><input id="l_pw" type="password" autocomplete="current-password" required>
  <button class="b full">Masuk</button><small id="l_msg" class="warn" style="margin-top:10px"></small>
 </form>
 
 <div id="app" class="hide">
-<header><h1>Store<small>Sparepart &amp; General</small></h1><span id="u_nama"></span><button data-a="gantiPw">Password</button><button data-a="logout">Logout</button></header>
-<nav id="nav"><button data-t="keluar">Keluar</button><button data-t="masuk">Masuk</button><button data-t="lokasi">Lokasi</button><button data-t="stok">Stok</button><button data-t="riwayat">Riwayat</button><button data-t="opname">Opname</button><button data-t="label">Label</button><button data-t="admin" id="navAdmin">Admin</button></nav>
+<header><h1>ScanLoc<small>Sparepart &amp; General</small></h1><span id="u_nama"></span><button data-a="gantiPw">Password</button><button data-a="logout">Logout</button></header>
 <main id="main">
 
 <section id="keluar">
- <div class="card"><h2>Nomor GI</h2><input id="k_gi" class="m" autocomplete="off" autocapitalize="characters" placeholder="Ketik nomor GI" aria-label="Nomor GI"><small id="k_dept" style="margin-top:4px"></small></div>
+ <div class="card"><h2>Nomor GI</h2><input id="k_gi" class="m" autocomplete="off" autocapitalize="characters" placeholder="Ketik nomor GI" aria-label="Nomor GI"><small id="k_dept" style="margin-top:4px"></small><div id="k_resw" class="hide"><label for="k_res">Nomor Reservasi</label><input id="k_res" class="m" autocomplete="off" autocapitalize="characters" placeholder="Ketik nomor reservasi"></div></div>
  <div class="card hide" id="k_box"><h2>Scan barang yang diminta</h2><div id="k_scan"></div><div class="list" id="k_list" style="max-height:none"></div>
   <details style="margin-top:12px"><summary>Input susulan dari form manual</summary><label for="k_man">Tanggal dan jam di form</label><input id="k_man" type="datetime-local"></details>
   <button class="b full" data-a="simpanKeluar">Simpan keluar</button></div>
@@ -106,16 +110,15 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
  <div class="row"><input id="s_q" placeholder="Cari nama, item code, atau lokasi"><button class="b g" data-a="muatUlang">Muat ulang</button></div>
  <small id="s_n" style="margin-top:6px"></small><div class="wrap"><table class="t" id="s_tab"></table></div></div></section>
 
-<section id="riwayat"><div class="card">
+<section id="admin">
+ <details class="acc" id="opname"><summary>Stok opname</summary><div><div id="o_isi"></div></div></details>
+ <details class="acc" id="riwayat"><summary>Riwayat</summary><div><div class="card">
  <div class="kecil"><div><label for="h_a">Dari</label><input id="h_a" type="date"></div><div><label for="h_b">Sampai</label><input id="h_b" type="date"></div>
  <div><label for="h_j">Jenis</label><select id="h_j"><option value="">Semua</option><option>Keluar</option><option>Masuk</option><option>Pindah</option><option>Koreksi</option></select></div>
  <div><label for="h_q">Cari</label><input id="h_q" placeholder="GI, barang, operator, dept"></div></div>
  <div class="row" style="margin-top:10px"><small id="h_n" style="flex:1"></small><button class="b g s" data-a="muatRiwayat">Muat ulang</button><button class="b g s" data-a="unduh">Unduh CSV</button></div>
- <div class="wrap"><table class="t" id="h_tab"></table></div></div></section>
-
-<section id="opname"><div id="o_isi"></div></section>
-
-<section id="label"><div class="dua">
+ <div class="wrap"><table class="t" id="h_tab"></table></div></div></div></details>
+ <details class="acc" id="label"><summary>Cetak label</summary><div><div class="dua">
  <div class="card"><h2>Jenis label</h2><div class="seg" id="jenis"><button data-v="lokasi">Lokasi rak</button><button data-v="material">Material</button></div>
   <h3>Pilih data</h3><input id="q" autocomplete="off" aria-label="Cari data label"><div class="list" id="hasil"></div><button class="b g full" id="semua"></button></div>
  <div class="card"><h2>Ukuran (lebar × tinggi)</h2><div class="seg" id="ukuran"><button data-v="s10">10 × 5 cm</button><button data-v="s6">6 × 4 cm</button></div>
@@ -123,23 +126,24 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
   <h3>Contoh hasil</h3><div id="pv"></div><h3 id="jml"></h3><div class="list" id="antrian"></div>
   <button class="b full" id="print">Cetak</button><button class="b g full" id="kosong">Kosongkan antrian</button>
   <small style="margin-top:8px">Di jendela Print pilih Scale: Default (100%).</small></div>
-</div></section>
-
-<section id="admin">
- <div class="card"><h2>Barang</h2><div class="seg" id="b_mode"><button data-v="baru">Barang baru</button><button data-v="ubah">Ubah barang</button></div>
+</div></div></details>
+ <details class="acc adm" id="aBarang"><summary>Barang baru / ubah barang</summary><div><div class="card"><div class="seg" id="b_mode"><button data-v="baru">Barang baru</button><button data-v="ubah">Ubah barang</button></div>
   <div id="b_cari" style="margin-top:10px"></div>
   <div class="kecil"><div><label for="b_kode">Item code</label><input id="b_kode" autocomplete="off"></div><div><label for="b_sat">Satuan</label><input id="b_sat" list="b_satl" placeholder="pcs, meter, kg"><datalist id="b_satl"></datalist></div></div>
   <label for="b_nama">Nama barang</label><input id="b_nama" autocomplete="off">
   <label for="b_lok">Lokasi rak</label><input id="b_lok" list="b_lokl" placeholder="RM17-01-01-A" autocomplete="off"><datalist id="b_lokl"></datalist>
   <label for="b_bar">Barcode pabrik <small>(kosongkan jika tidak ada: label dibuat dari item code)</small></label><div class="row"><input id="b_bar" autocomplete="off"><button class="b g" data-a="scanBar">Scan</button></div>
   <div id="b_stokw"><label for="b_stok">Stok awal</label><input id="b_stok" inputmode="decimal" autocomplete="off"></div>
-  <button class="b full" data-a="simpanBarang">Simpan barang</button></div>
- <div class="card"><h2>Operator</h2><div class="list" id="p_list"></div>
+  <button class="b full" data-a="simpanBarang">Simpan barang</button></div></div></details>
+ <details class="acc adm" id="aOperator"><summary>Operator</summary><div><div class="card"><div class="list" id="p_list"></div>
   <div class="kecil"><div><label for="p_nama">Nama</label><input id="p_nama" autocomplete="off"></div><div><label for="p_pw">Password</label><input id="p_pw" type="password" autocomplete="new-password"></div></div>
   <label for="p_peran">Peran <small>(Supervisor: operator yang juga boleh membuka dan menyetujui opname)</small></label><select id="p_peran"><option>Operator</option><option>Supervisor</option><option>Admin</option></select>
-  <button class="b full" data-a="operatorBaru">Tambah operator</button></div>
+  <button class="b full" data-a="operatorBaru">Tambah operator</button></div></div></details>
 </section>
-</main></div>
+
+</main>
+<nav id="nav"><button data-t="masuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Masuk</button><button data-t="keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Keluar</button><button data-t="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Stok</button><button data-t="lokasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16"/></svg>Peta</button><button data-t="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg>Admin</button></nav>
+</div>
 <div id="msg" role="status"></div>
 <div id="scan"><div><div id="reader"></div><button class="b g full" data-a="tutupScan">Tutup</button></div></div>
 <div id="cetak"></div>
@@ -183,7 +187,7 @@ function akhiri(pesan) {
   ['k_list', 's_tab', 'h_tab', 'o_isi', 'd_denah', 'd_isi', 'p_list', 'hasil', 'antrian', 'cetak', 'pv'].forEach(i => $(i).innerHTML = '');
   ['m_item', 'd_item'].forEach(i => $(i).classList.add('hide'));
   document.querySelectorAll('.hits').forEach(h => h.innerHTML = '');
-  $('app').classList.add('hide'); $('login').classList.remove('hide'); $('l_pw').value = ''; $('l_msg').textContent = pesan || '';
+  tutupAcc(); $('app').classList.add('hide'); $('login').classList.remove('hide'); $('l_pw').value = ''; $('l_msg').textContent = pesan || '';
 }
 $('login').onsubmit = async e => {
   e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; $('l_msg').textContent = '';
@@ -198,7 +202,7 @@ $('login').onsubmit = async e => {
 async function mulai() {
   if (!await muat()) return;
   $('login').classList.add('hide'); $('app').classList.remove('hide');
-  $('u_nama').textContent = U.nama; $('navAdmin').classList.toggle('hide', !U.admin);
+  $('u_nama').textContent = U.nama; document.querySelectorAll('.adm').forEach(x => x.classList.toggle('hide', !U.admin));
   setGI(); buka('keluar');
 }
 async function muat() {
@@ -309,7 +313,8 @@ function renderDenah(hi) {
 /* ---------- keluar & masuk ---------- */
 function setGI() {
   const g = val('k_gi').toUpperCase(), x = giList.find(d => d.no === g) || null;
-  if (!x || !gi || x.no !== gi.no) { gk = {}; refK = ''; }
+  if (!x || !gi || x.no !== gi.no) { gk = {}; refK = ''; $('k_res').value = x ? x.res : ''; }
+  $('k_res').readOnly = !!(x && x.res); $('k_resw').classList.toggle('hide', !x);
   gi = x;
   $('k_dept').textContent = !g ? '' : x ? 'Departemen: ' + x.dept : 'Nomor GI tidak ditemukan atau semua barangnya sudah keluar';
   $('k_dept').className = !g || x ? 'ok' : 'warn'; $('k_box').classList.toggle('hide', !x); renderGI();
@@ -317,7 +322,9 @@ function setGI() {
 $('k_gi').oninput = setGI;
 /* nomor yang belum dikenal dicek ulang ke spreadsheet */
 $('k_gi').onchange = async () => { const g = val('k_gi'); if (g && !gi && U && await muat() && val('k_gi') === g) setGI(); };
-$('k_gi').onkeydown = async e => { if (e.key !== 'Enter') return; e.preventDefault(); if (!gi) await $('k_gi').onchange(); if (gi) $('k_scan').querySelector('input').focus(); };
+$('k_gi').onkeydown = async e => { if (e.key !== 'Enter') return; e.preventDefault(); if (!gi) await $('k_gi').onchange(); if (gi) (gi.res ? $('k_scan').querySelector('input') : $('k_res')).focus(); };
+$('k_res').onkeydown = e => { if (e.key === 'Enter') $('k_scan').querySelector('input').focus(); };
+$('k_res').oninput = () => { refK = ''; };
 pemilih('k_scan', b => {
   if (!gi) return toast('Isi nomor GI dulu', false);
   const x = gi.items.find(i => i[0] === b.kode);
@@ -396,13 +403,13 @@ $('s_q').oninput = renderStok;
 async function muatRiwayat() { const r = await api('riwayat'); if (!r.ok) { if (!r.logout) toast(r.msg, false); return; } riw = r.rows; renderRiwayat(); }
 function saringRiwayat() {
   const a = val('h_a'), b = val('h_b'), j = val('h_j'), q = val('h_q').toLowerCase();
-  return riw.filter(r => { const t = r[0].slice(0, 10); return (!a || t >= a) && (!b || t <= b) && (!j || r[1] === j) && (!q || r.slice(2, 7).join(' ').toLowerCase().includes(q)); });
+  return riw.filter(r => { const t = r[0].slice(0, 10); return (!a || t >= a) && (!b || t <= b) && (!j || r[1] === j) && (!q || [...r.slice(2, 7), r[10]].join(' ').toLowerCase().includes(q)); });
 }
 const tanda = n => n > 0 ? '+' + n : String(n);
 function renderRiwayat() {
   const l = saringRiwayat(); $('h_n').textContent = l.length + ' transaksi' + (l.length > 300 ? ' (300 terbaru ditampilkan)' : '');
-  $('h_tab').innerHTML = '<tr><th>Tanggal, jam</th><th>Jenis</th><th>Operator</th><th>No GI</th><th>Departemen</th><th>Nama produk</th><th>Item code</th><th>Qty</th></tr>' +
-    l.slice(0, 300).map(r => `<tr><td>${esc(r[0].slice(0, 16))}</td><td>${esc(r[1])}<small>${esc(r[8])}</small></td><td>${esc(r[2])}</td><td>${esc(r[3] || '-')}</td><td>${esc(r[4] || '-')}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td><td><b>${r[1] === 'Pindah' ? '-' : tanda(r[7]) + ' ' + esc(r[9])}</b></td></tr>`).join('');
+  $('h_tab').innerHTML = '<tr><th>Tanggal, jam</th><th>Jenis</th><th>Operator</th><th>No GI</th><th>No Reservasi</th><th>Departemen</th><th>Nama produk</th><th>Item code</th><th>Qty</th></tr>' +
+    l.slice(0, 300).map(r => `<tr><td>${esc(r[0].slice(0, 16))}</td><td>${esc(r[1])}<small>${esc(r[8])}</small></td><td>${esc(r[2])}</td><td>${esc(r[3] || '-')}</td><td>${esc(r[10] || '-')}</td><td>${esc(r[4] || '-')}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td><td><b>${r[1] === 'Pindah' ? '-' : tanda(r[7]) + ' ' + esc(r[9])}</b></td></tr>`).join('');
 }
 ['h_a', 'h_b', 'h_j', 'h_q'].forEach(i => $(i).oninput = renderRiwayat);
 
@@ -466,11 +473,12 @@ const A = {
   hapusK(d) { delete gk[d.k]; refK = ''; renderGI(); },
   async simpanKeluar() {
     if (!gi) return toast('Isi nomor GI dulu', false);
+    if (!val('k_res')) return toast('Isi nomor reservasi dulu', false);
     const ks = Object.keys(gk); if (!ks.length) return toast('Scan barang dulu', false);
     const n = gi.items.filter(([k, q]) => gk[k] === undefined || Number(String(gk[k]).replace(',', '.')) < q).length;
     if (n && !confirm(n + ' barang belum diambil penuh. Sisanya tetap bisa diambil dengan GI ini. Simpan?')) return;
     refK = refK || uid();
-    const r = await kirim('keluar', {ref: refK, manual: val('k_man'), gi: gi.no, items: ks.map(k => ({kode: k, qty: gk[k]}))});
+    const r = await kirim('keluar', {ref: refK, manual: val('k_man'), gi: gi.no, res: val('k_res'), items: ks.map(k => ({kode: k, qty: gk[k]}))});
     if (r.jaringan) return; refK = '';
     if (r.ok) { gk = {}; gi = null; $('k_gi').value = $('k_man').value = ''; setGI(); await muat(); }
   },
@@ -489,7 +497,7 @@ const A = {
   muatRiwayat,
   unduh() {
     const q = s => { s = String(s); if (/^[=+@]|^-(?!\d)/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const t = [['Waktu', 'Jenis', 'Operator', 'No GI', 'Departemen', 'Nama Produk', 'Item Code', 'Qty', 'Keterangan', 'Satuan'], ...saringRiwayat()].map(r => r.map(q).join(';')).join('\r\n');
+    const t = [['Waktu', 'Jenis', 'Operator', 'No GI', 'Departemen', 'Nama Produk', 'Item Code', 'Qty', 'Keterangan', 'Satuan', 'No Reservasi'], ...saringRiwayat()].map(r => r.map(q).join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + t], {type: 'text/csv'})); a.download = 'riwayat_store.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   },
   async opBuka() { const r = await kirim('opnameBuka', {lokasi: val('o_lok')}); if (r.ok) { await muat(); await muatOpname(); } },
@@ -512,7 +520,7 @@ const A = {
     const baru = bMode === 'baru', nama = val('b_nama'), bar = val('b_bar');
     const r = await kirim('barang', {baru, kode: val('b_kode'), nama, satuan: val('b_sat'), lokasi: val('b_lok'), barcode: bar, stok: val('b_stok')});
     if (!r.ok) return;
-    if (baru && !bar) { antri.push({t: 'material', k: r.kode, n: nama, q: 1}); toast(nama + ' terdaftar. Barcode-nya masuk antrian di tab Label.'); }
+    if (baru && !bar) { antri.push({t: 'material', k: r.kode, n: nama, q: 1}); toast(nama + ' terdaftar. Barcode-nya masuk antrian di Admin > Cetak label.'); }
     setMode(bMode); await muat();
   },
   async operatorBaru() {
@@ -529,10 +537,19 @@ document.addEventListener('click', async e => {
 function buka(t) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === t));
-  $('main').classList.toggle('lebar', ['lokasi', 'stok', 'riwayat', 'label'].includes(t));
-  ({lokasi: () => setCari('produk', true) || renderDenah(), riwayat: muatRiwayat, opname: muatOpname, stok: muat, label: () => { renderHasil(); renderL(); }, admin: muatAdmin}[t] || (() => {}))();
+  $('main').classList.toggle('lebar', ['lokasi', 'stok', 'admin'].includes(t));
+  ({lokasi: () => setCari('produk', true) || renderDenah(), stok: muat, admin: tutupAcc}[t] || (() => {}))(); window.scrollTo(0, 0);
 }
-$('nav').onclick = e => { if (e.target.dataset.t) buka(e.target.dataset.t); };
+$('nav').onclick = e => { const b = e.target.closest('[data-t]'); if (b) buka(b.dataset.t); };
+/* menu Admin: satu bagian terbuka, data dimuat saat dibuka */
+const ACC = [...document.querySelectorAll('.acc')];
+function tutupAcc() { ACC.forEach(a => a.open = false); }
+const ISI = {opname: muatOpname, riwayat: muatRiwayat, label: () => { renderHasil(); renderL(); }, aOperator: muatAdmin};
+ACC.forEach(a => a.addEventListener('toggle', () => {
+  if (!a.open || !U) return;
+  ACC.forEach(x => { if (x !== a) x.open = false; });
+  if (ISI[a.id]) ISI[a.id]();
+}));
 
 /* ---------- label ---------- */
 const C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
