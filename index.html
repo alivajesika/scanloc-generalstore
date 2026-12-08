@@ -6,12 +6,14 @@
 <meta name="robots" content="noindex">
 <title>Store Sparepart &amp; General</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#f3f5f0;--card:#fff;--ink:#1d2a22;--mute:#5c685f;--line:#d0d8cc;--main:#2f6b45;--soft:#e6ece3;--bad:#a32a2a;--warn:#9a4a12;--hi:#f2b705}
+:root{--bg:#f2f4f7;--card:#fff;--ink:#14181f;--mute:#5a6472;--line:#d8dde6;--main:#1340c1;--pink:#ec0087;--soft:#eaf0fb;--bad:#b3191b;--warn:#a8480b;--hi:#ec0087;--mono:"JetBrains Mono",Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
-header{background:var(--main);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
-header h1{font-size:17px;margin:0;flex:1}header button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,"Segoe UI",system-ui,sans-serif}
+header h1 small{color:#d5dffa;font-size:13px;font-weight:400;margin-top:3px}header{background:var(--main);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:21px;line-height:1.1;font-weight:700;margin:0;flex:1}header button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 nav{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav button{flex:1 0 auto;padding:13px 14px;border:0;background:none;font:inherit;font-size:14px;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}
 nav button.on{color:var(--main);border-color:var(--main);font-weight:700}
@@ -20,20 +22,20 @@ section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;min-width:0}
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.kecil{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 @media(max-width:820px){.dua{grid-template-columns:1fr}}
-h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 6px}
+h2{font-size:19px;margin:0 0 10px;font-weight:700}h3{font-size:13px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.m{font-family:var(--mono);font-weight:500;font-size:.93em}.tag{display:inline-block;margin:6px 0 2px;padding:4px 10px;border:2px solid var(--main);border-radius:6px;background:var(--soft);color:var(--main);font:700 20px var(--mono)}
 label{display:block;margin:12px 0 4px;font-weight:600}label small{display:inline;font-weight:400}
 input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;min-width:0;color:inherit}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--main);outline-offset:1px}
 .row{display:flex;gap:8px;align-items:center}.row>input{flex:1}
-.b{padding:10px 14px;border:0;border-radius:8px;background:var(--main);color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
-.b.g{background:var(--soft);color:var(--main)}.b.r{background:#f7e4e4;color:var(--bad)}.b:disabled{opacity:.45;cursor:default}.full{width:100%;margin-top:12px;padding:13px}
+.b{padding:10px 14px;border:0;border-radius:10px;background:var(--pink);color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.b.g{background:var(--soft);color:var(--main)}.b.r{background:#fad6cf;color:var(--bad)}.b:disabled{opacity:.45;cursor:default}.full{width:100%;margin-top:14px;padding:14px;font-size:17px}
 .s{padding:6px 10px;font-size:13px}
-small{color:var(--mute);display:block}.warn{color:var(--warn);font-weight:600}.ok{color:var(--main);font-weight:600}
+small{color:var(--mute);display:block}.warn{color:var(--warn);font-weight:600}.ok{color:#0d7040;font-weight:600}
 .list{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
 .it{display:flex;gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line)}.it:last-child{border:0}
 .it>div{flex:1;min-width:0;overflow-wrap:anywhere}.it>input{width:80px;flex:none;padding:7px}
 button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:inherit;color:inherit;cursor:pointer}
-.info{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px;overflow-wrap:anywhere}
+.info{background:#f7f9fd;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;overflow-wrap:anywhere}
 .wrap{overflow-x:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:13px}
 .t th,.t td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .seg{display:flex;gap:8px}.seg button{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;cursor:pointer}
@@ -42,29 +44,27 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 .rak{display:inline-block;vertical-align:top;margin:8px 14px 8px 0;max-width:100%;overflow-x:auto}
 .rak table{width:auto;border-collapse:separate;border-spacing:3px}.rak th{font-size:12px;color:var(--mute);font-weight:600;padding:2px 5px}
 .rak button{width:48px;height:40px;border:1px solid var(--line);border-radius:5px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
-.rak button:disabled{background:#eef0ec;border-style:dashed;cursor:default}
-.rak button.hi{background:var(--hi);border-color:#8a6800;color:#000;font-weight:700}
+.rak button:disabled{background:#eef1f6;border-style:dashed;cursor:default}
+.rak button.hi{background:var(--hi);border-color:var(--hi);color:#fff;font-weight:700}
 #msg{position:fixed;left:12px;right:12px;bottom:12px;max-width:620px;margin:auto;padding:13px;border-radius:8px;color:#fff;display:none;z-index:40}
 #scan{position:fixed;inset:0;background:#000d;display:none;z-index:30;padding:16px}#scan>div{background:#fff;border-radius:10px;padding:12px;max-width:420px;margin:40px auto}
 #login{max-width:360px;margin:12vh auto;padding:16px}
 .hide{display:none!important}
 /* label */
-#pv{overflow:auto;padding:14px;background:#dfe4dc;border-radius:8px;display:flex}#pv .lb{background:#fff;flex:none;margin:auto}
+#pv{overflow:auto;padding:14px;background:#e3e8f1;border-radius:8px;display:flex}#pv .lb{background:#fff;flex:none;margin:auto}
 .lb{border:.35mm solid #000;display:flex;flex-direction:column;align-items:center;color:#000;font-family:Arial,Helvetica,sans-serif;overflow:hidden;line-height:1.15}
-.s10{width:100mm;height:50mm}.s5{width:50mm;height:30mm}.lb svg{display:block}
+.s10{width:100mm;height:50mm}.s6{width:60mm;height:40mm}.lb svg{display:block}
 .lk{justify-content:space-evenly}.rk{font-weight:700;white-space:nowrap}
-.s10 .rk{font-size:11mm}.s10.lk svg{width:96mm;height:24mm}.s5 .rk{font-size:6mm}.s5.lk svg{width:100%;height:15mm}
+.s10 .rk{font-size:11mm}.s10.lk svg{width:96mm;height:24mm}.s6 .rk{font-size:7mm}.s6.lk svg{width:100%;height:21mm}
 .mt{justify-content:space-between;text-align:center}.mt .nm{font-weight:700;width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.mt .kd{font-weight:700}
 .s10.mt{padding:3mm}.s10 .nm,.s10 .kd{font-size:5mm}.s10.mt svg{width:92mm;height:22mm}
-.s5.mt{padding:1.5mm 0}.s5 .nm{font-size:2.8mm;padding:0 1.5mm}.s5 .kd{font-size:3.4mm}.s5.mt svg{width:48mm;height:13mm}
+.s6.mt{padding:2mm 0}.s6 .nm{font-size:3.6mm;padding:0 2mm}.s6 .kd{font-size:4.4mm}.s6.mt svg{width:57mm;height:18mm}
 #cetak{display:none}
 @media print{
- .fm{color:#000;font-family:Arial,sans-serif}.fm h1{font-size:16pt;margin:0}.fm p{font-size:10pt;margin:2mm 0 3mm}.fm table{table-layout:fixed;width:277mm}
- .fm th,.fm td{border:.3mm solid #000;font-size:9.5pt;padding:1mm;text-align:center}.fm td{height:8.5mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff;margin:0}
  body>*:not(#cetak){display:none!important}#cetak{display:block}
  .pg{display:flex;flex-wrap:wrap;align-content:flex-start;width:200mm;break-after:page}.pg:last-child{break-after:auto}
- .pg.roll{width:auto;display:block}.pg.roll .s10{width:98mm;height:48mm;margin:1mm 1mm 0}.pg.roll .s5{width:48mm;height:28mm;margin:1mm 1mm 0}
+ .pg.roll{width:auto;display:block}.pg.roll .s10{width:98mm;height:48mm;margin:1mm 1mm 0}.pg.roll .s6{width:58mm;height:38mm;margin:1mm 1mm 0}
 }
 </style>
 </head>
@@ -77,28 +77,29 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 </form>
 
 <div id="app" class="hide">
-<header><h1>Store</h1><span id="u_nama"></span><button data-a="gantiPw">Password</button><button data-a="logout">Logout</button></header>
+<header><h1>Store<small>Sparepart &amp; General</small></h1><span id="u_nama"></span><button data-a="gantiPw">Password</button><button data-a="logout">Logout</button></header>
 <nav id="nav"><button data-t="keluar">Keluar</button><button data-t="masuk">Masuk</button><button data-t="lokasi">Lokasi</button><button data-t="stok">Stok</button><button data-t="riwayat">Riwayat</button><button data-t="opname">Opname</button><button data-t="label">Label</button><button data-t="admin" id="navAdmin">Admin</button></nav>
 <main id="main">
 
 <section id="keluar">
- <div class="card"><h2>1. Nomor GI</h2><input id="k_gi" autocomplete="off" aria-label="Nomor GI"><small id="k_dept" style="margin-top:4px"></small></div>
- <div class="card"><h2>2. Cari lokasi barang</h2><div id="k_cari"></div><div id="k_denah"></div></div>
- <div class="card"><h2>3. Scan barang yang diambil</h2><div id="k_scan"></div>
-  <div class="list" id="k_list"></div><details style="margin-top:12px"><summary>Input susulan dari form manual</summary><label for="k_man">Tanggal dan jam di form</label><input id="k_man" type="datetime-local"></details><button class="b full" data-a="simpanKeluar">Simpan keluar</button></div>
+ <div class="card"><h2>Nomor GI</h2><input id="k_gi" class="m" autocomplete="off" autocapitalize="characters" placeholder="Ketik nomor GI" aria-label="Nomor GI"><small id="k_dept" style="margin-top:4px"></small></div>
+ <div class="card hide" id="k_box"><h2>Scan barang yang diminta</h2><div id="k_scan"></div><div class="list" id="k_list" style="max-height:none"></div>
+  <details style="margin-top:12px"><summary>Input susulan dari form manual</summary><label for="k_man">Tanggal dan jam di form</label><input id="k_man" type="datetime-local"></details>
+  <button class="b full" data-a="simpanKeluar">Simpan keluar</button></div>
 </section>
 
 <section id="masuk">
  <div class="card"><h2>Barang masuk</h2><div id="m_cari"></div><div id="m_item" class="info hide"></div>
-  <label for="m_qty">Jumlah</label><input id="m_qty" inputmode="decimal" autocomplete="off">
-  <div class="kecil"><div><label for="m_ket">No PO / surat jalan</label><input id="m_ket" autocomplete="off"></div>
-  <div><label for="m_exp">Kadaluarsa <small>(jika ada)</small></label><input id="m_exp" type="date"></div></div>
+  <div class="kecil"><div><label for="m_qty">Jumlah</label><input id="m_qty" inputmode="decimal" autocomplete="off"></div><div><label for="m_sat">Satuan</label><select id="m_sat"></select></div></div>
+  <label for="m_exp">Kadaluarsa <small>(jika ada)</small></label><input id="m_exp" type="date">
   <details style="margin-top:12px"><summary>Input susulan dari form manual</summary><label for="m_man">Tanggal dan jam di form</label><input id="m_man" type="datetime-local"></details><button class="b full" data-a="simpanMasuk">Simpan masuk</button></div>
 </section>
 
 <section id="lokasi">
- <div class="card"><h2>Cari lokasi barang</h2><div id="d_cari"></div><div id="d_item" class="info hide"></div></div>
- <div class="card"><div class="seg" id="d_gd"></div><div id="d_denah"></div><div id="d_isi"></div></div>
+ <div class="card"><div class="seg" id="d_mode"><button data-v="produk">Scan produk</button><button data-v="rak">Scan rak</button></div>
+  <div id="d_cari" style="margin-top:12px"></div><div id="d_rak" style="margin-top:12px"></div>
+  <div id="d_item" class="info hide"></div><div id="d_isi"></div></div>
+ <div class="card"><div class="seg" id="d_gd"></div><div id="d_denah"></div></div>
 </section>
 
 <section id="stok"><div class="card">
@@ -107,7 +108,7 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 
 <section id="riwayat"><div class="card">
  <div class="kecil"><div><label for="h_a">Dari</label><input id="h_a" type="date"></div><div><label for="h_b">Sampai</label><input id="h_b" type="date"></div>
- <div><label for="h_j">Jenis</label><select id="h_j"><option value="">Semua</option><option>Keluar</option><option>Masuk</option><option>Koreksi</option></select></div>
+ <div><label for="h_j">Jenis</label><select id="h_j"><option value="">Semua</option><option>Keluar</option><option>Masuk</option><option>Pindah</option><option>Koreksi</option></select></div>
  <div><label for="h_q">Cari</label><input id="h_q" placeholder="GI, barang, operator, dept"></div></div>
  <div class="row" style="margin-top:10px"><small id="h_n" style="flex:1"></small><button class="b g s" data-a="muatRiwayat">Muat ulang</button><button class="b g s" data-a="unduh">Unduh CSV</button></div>
  <div class="wrap"><table class="t" id="h_tab"></table></div></div></section>
@@ -117,7 +118,7 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 <section id="label"><div class="dua">
  <div class="card"><h2>Jenis label</h2><div class="seg" id="jenis"><button data-v="lokasi">Lokasi rak</button><button data-v="material">Material</button></div>
   <h3>Pilih data</h3><input id="q" autocomplete="off" aria-label="Cari data label"><div class="list" id="hasil"></div><button class="b g full" id="semua"></button></div>
- <div class="card"><h2>Ukuran (lebar × tinggi)</h2><div class="seg" id="ukuran"><button data-v="s10">10 × 5 cm</button><button data-v="s5">5 × 3 cm</button></div>
+ <div class="card"><h2>Ukuran (lebar × tinggi)</h2><div class="seg" id="ukuran"><button data-v="s10">10 × 5 cm</button><button data-v="s6">6 × 4 cm</button></div>
   <h3>Kertas</h3><div class="seg" id="kertas"><button data-v="a4">A4</button><button data-v="roll">Printer label</button></div>
   <h3>Contoh hasil</h3><div id="pv"></div><h3 id="jml"></h3><div class="list" id="antrian"></div>
   <button class="b full" id="print">Cetak</button><button class="b g full" id="kosong">Kosongkan antrian</button>
@@ -127,23 +128,16 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 <section id="admin">
  <div class="card"><h2>Barang</h2><div class="seg" id="b_mode"><button data-v="baru">Barang baru</button><button data-v="ubah">Ubah barang</button></div>
   <div id="b_cari" style="margin-top:10px"></div>
-  <div class="kecil"><div><label for="b_kode">Item code</label><input id="b_kode" autocomplete="off"></div><div><label for="b_sat">Satuan</label><input id="b_sat" placeholder="pcs, meter, kg"></div></div>
+  <div class="kecil"><div><label for="b_kode">Item code</label><input id="b_kode" autocomplete="off"></div><div><label for="b_sat">Satuan</label><input id="b_sat" list="b_satl" placeholder="pcs, meter, kg"><datalist id="b_satl"></datalist></div></div>
   <label for="b_nama">Nama barang</label><input id="b_nama" autocomplete="off">
   <label for="b_lok">Lokasi rak</label><input id="b_lok" list="b_lokl" placeholder="RM17-01-01-A" autocomplete="off"><datalist id="b_lokl"></datalist>
   <label for="b_bar">Barcode pabrik <small>(kosongkan jika tidak ada: label dibuat dari item code)</small></label><div class="row"><input id="b_bar" autocomplete="off"><button class="b g" data-a="scanBar">Scan</button></div>
   <div id="b_stokw"><label for="b_stok">Stok awal</label><input id="b_stok" inputmode="decimal" autocomplete="off"></div>
   <button class="b full" data-a="simpanBarang">Simpan barang</button></div>
- <div class="card"><h2>Koreksi stok</h2><div id="c_cari"></div><div id="c_item" class="info hide"></div>
-  <div class="kecil"><div><label for="c_qty">Jumlah sebenarnya</label><input id="c_qty" inputmode="decimal" autocomplete="off"></div><div><label for="c_al">Alasan</label><input id="c_al" autocomplete="off"></div></div>
-  <button class="b full" data-a="simpanKoreksi">Simpan koreksi</button></div>
  <div class="card"><h2>Operator</h2><div class="list" id="p_list"></div>
   <div class="kecil"><div><label for="p_nama">Nama</label><input id="p_nama" autocomplete="off"></div><div><label for="p_pw">Password</label><input id="p_pw" type="password" autocomplete="new-password"></div></div>
-  <label for="p_peran">Peran</label><select id="p_peran"><option>Operator</option><option>Admin</option></select>
+  <label for="p_peran">Peran <small>(Supervisor: operator yang juga boleh membuka dan menyetujui opname)</small></label><select id="p_peran"><option>Operator</option><option>Supervisor</option><option>Admin</option></select>
   <button class="b full" data-a="operatorBaru">Tambah operator</button></div>
- <div class="card"><h2>Nomor GI (contoh, sebelum terhubung ERP)</h2><small>Daftar di bawah belum dikeluarkan. Nomor yang sudah dipakai hilang otomatis.</small><div class="list" id="g_list"></div>
-  <div class="kecil"><div><label for="g_kode">Nomor GI</label><input id="g_kode" autocomplete="off"></div><div><label for="g_nama">Departemen</label><input id="g_nama" autocomplete="off"></div></div>
-  <button class="b full" data-a="simpanGI">Tambah nomor GI</button></div>
- <div class="card"><h2>Form manual</h2><small>Cetak dan simpan di store untuk dipakai saat internet atau sistem bermasalah.</small><button class="b full" data-a="cetakForm">Cetak form manual</button></div>
 </section>
 </main></div>
 <div id="msg" role="status"></div>
@@ -155,8 +149,8 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 const API = 'https://script.google.com/macros/s/AKfycbwLJWss9UvfRa2SL9AIRm-uy68SHQBvrCy_Mvnq3zcSAeHjo8ikwaJg2xk-tErrqJ_daA/exec';
 
 const IDLE = 10 * 60 * 1000;
-let U = null, barang = [], byKode = {}, byBar = {}, dept = [], riw = [], ops = null, opId = null;
-let keranjang = [], refK = '', refM = '', refC = '', mSel = null, cSel = null, bMode = 'baru', gedung = '', aktif = Date.now(), ping = Date.now();
+let U = null, barang = [], byKode = {}, byBar = {}, giList = [], gi = null, gk = {}, riw = [], ops = null, opId = null;
+let refK = '', refM = '', mSel = null, dSel = null, bMode = 'baru', gedung = '', aktif = Date.now(), ping = Date.now();
 const $ = id => document.getElementById(id), val = id => $(id).value.trim();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const norm = s => String(s || '').trim().toUpperCase().replace(/^0+/, '');
@@ -184,10 +178,10 @@ async function api(action, d = {}) {
 async function kirim(action, d) { const r = await api(action, d); if (!r.logout && r.msg) toast(r.msg, r.ok); return r; }
 function akhiri(pesan) {
   U = null; simpan('tok'); tutupScan(); clearTimeout(toast.h); $('msg').style.display = 'none';
-  barang = []; byKode = {}; byBar = {}; riw = []; ops = null; opId = null; keranjang = []; mSel = cSel = null; antri = []; refK = refM = refC = '';
+  barang = []; byKode = {}; byBar = {}; riw = []; ops = null; opId = null; gi = null; gk = {}; giList = []; mSel = dSel = null; antri = []; refK = refM = '';
   document.querySelectorAll('#app input').forEach(i => i.value = '');
-  ['k_denah', 'k_list', 's_tab', 'h_tab', 'o_isi', 'd_denah', 'd_isi', 'p_list', 'g_list', 'hasil', 'antrian', 'cetak', 'pv'].forEach(i => $(i).innerHTML = '');
-  ['m_item', 'c_item', 'd_item'].forEach(i => $(i).classList.add('hide'));
+  ['k_list', 's_tab', 'h_tab', 'o_isi', 'd_denah', 'd_isi', 'p_list', 'hasil', 'antrian', 'cetak', 'pv'].forEach(i => $(i).innerHTML = '');
+  ['m_item', 'd_item'].forEach(i => $(i).classList.add('hide'));
   document.querySelectorAll('.hits').forEach(h => h.innerHTML = '');
   $('app').classList.add('hide'); $('login').classList.remove('hide'); $('l_pw').value = ''; $('l_msg').textContent = pesan || '';
 }
@@ -205,12 +199,12 @@ async function mulai() {
   if (!await muat()) return;
   $('login').classList.add('hide'); $('app').classList.remove('hide');
   $('u_nama').textContent = U.nama; $('navAdmin').classList.toggle('hide', !U.admin);
-  renderKeranjang(); buka('keluar');
+  setGI(); buka('keluar');
 }
 async function muat() {
   const r = await api('data');
   if (!r.ok) { if (!r.logout) { $('app').classList.contains('hide') ? akhiri(r.msg) : toast(r.msg, false); } return false; }
-  U.nama = r.nama; U.admin = r.admin; dept = r.gi;
+  U.nama = r.nama; U.admin = r.admin; U.awas = r.awas; giList = r.gi;
   barang = r.barang.map(x => ({kode: x[0], nama: x[1], lok: x[2], sat: x[3], bar: x[4], stok: x[5], exp: x[6], kunci: x[7]}));
   byKode = {}; byBar = {}; barang.forEach(b => { byKode[b.kode.toUpperCase()] = b; if (b.bar) byBar[norm(b.bar)] = b; });
   $('b_lokl').innerHTML = lokasiList().map(l => `<option value="${esc(l)}">`).join('');
@@ -256,8 +250,9 @@ function pemilih(id, cb, o = {}) {
   el.innerHTML = `<div class="row"><input autocomplete="off" aria-label="Cari barang" placeholder="${o.kode ? 'Scan atau ketik nomor barcode' : 'Nama, item code, atau scan'}">${o.kode ? '<button type="button" class="b g">OK</button>' : ''}${o.tanpaScan ? '' : '<button type="button" class="b">Scan</button>'}</div><div class="hits"></div>`;
   const inp = el.querySelector('input'), hits = el.querySelector('.hits'), bt = el.querySelectorAll('button'); let h = [];
   const ok = b => { inp.value = ''; hits.innerHTML = ''; cb(b); };
-  const kode = t => { const r = temukan(t); r.b ? ok(r.b) : toast(r.msg, false); };
-  const enter = () => { const r = temukan(inp.value); if (r.b) ok(r.b); else if (!o.kode && h.length === 1) ok(h[0]); else { toast(!o.kode && h.length ? 'Pilih salah satu barang' : r.msg, false); inp.select(); } };
+  const rak = t => o.rak && /^RM\d\d-/i.test(t.trim()) && (inp.value = '', hits.innerHTML = '', o.rak(t.trim().toUpperCase()), true);
+  const kode = t => { if (rak(t)) return; const r = temukan(t); r.b ? ok(r.b) : toast(r.msg, false); };
+  const enter = () => { if (rak(inp.value)) return; const r = temukan(inp.value); if (r.b) ok(r.b); else if (!o.kode && h.length === 1) ok(h[0]); else { toast(!o.kode && h.length ? 'Pilih salah satu barang' : r.msg, false); inp.select(); } };
   inp.oninput = () => {
     if (o.kode) return;
     const q = inp.value.trim(); h = q.length < 2 ? [] : cariBarang(q);
@@ -302,35 +297,93 @@ function denah(hi, semua) {
 }
 function petunjuk(b) {
   const m = /^(RM\d\d)-(\d\d)-(\d\d)-([A-Z])$/.exec(b.lok);
-  return `<b>${esc(b.nama)}</b><small>${esc(b.kode)} | stok ${esc(teksStok(b))}</small>` + (m ? `<b style="font-size:20px">${esc(b.lok)}</b><small>Gedung ${namaGd(m[1])}, rak ${m[2]}, kolom ${m[3]}, level ${m[4]}</small>`
-    : b.lok ? `<b style="font-size:20px">${esc(b.lok)}</b><small>Gedung ${namaGd(b.lok.slice(0, 4))}, area non rak</small>` : '<span class="warn">Lokasi belum diatur</span>');
+  return `<b>${esc(b.nama)}</b><small><span class="m">${esc(b.kode)}</span> | stok ${esc(teksStok(b))}</small>` + (m ? `<div class="tag">${esc(b.lok)}</div><small>Gedung ${namaGd(m[1])}, rak ${m[2]}, kolom ${m[3]}, level ${m[4]}</small>`
+    : b.lok ? `<div class="tag">${esc(b.lok)}</div><small>Gedung ${namaGd(b.lok.slice(0, 4))}, area non rak</small>` : '<span class="warn">Lokasi belum diatur</span>');
 }
 function renderDenah(hi) {
   const g = Object.keys(susun()).sort(); if (hi) gedung = hi.slice(0, 4); if (!g.includes(gedung)) gedung = g[0] || '';
   $('d_gd').innerHTML = g.map(x => `<button data-a="gedung" data-g="${x}" class="${x === gedung ? 'on' : ''}">${namaGd(x)}</button>`).join('');
-  $('d_denah').innerHTML = denah(hi, true); $('d_isi').innerHTML = '';
+  $('d_denah').innerHTML = denah(hi, true);
 }
 
 /* ---------- keluar & masuk ---------- */
-const cariGI = g => dept.find(d => d.kode === g.toUpperCase());
-$('k_gi').oninput = () => { const g = val('k_gi'), d = cariGI(g); $('k_dept').textContent = !g ? '' : d ? 'Departemen: ' + d.nama : 'Nomor GI tidak ditemukan atau sudah dikeluarkan'; $('k_dept').className = !g || d ? 'ok' : 'warn'; };
-$('k_gi').onkeydown = e => { if (e.key === 'Enter') $('k_scan').querySelector('input').focus(); };
-pemilih('k_cari', b => { $('k_denah').innerHTML = `<div class="info">${petunjuk(b)}</div>` + (b.lok ? denah(b.lok) : ''); }, {tanpaScan: true});
+function setGI() {
+  const g = val('k_gi').toUpperCase(), x = giList.find(d => d.no === g) || null;
+  if (!x || !gi || x.no !== gi.no) { gk = {}; refK = ''; }
+  gi = x;
+  $('k_dept').textContent = !g ? '' : x ? 'Departemen: ' + x.dept : 'Nomor GI tidak ditemukan atau semua barangnya sudah keluar';
+  $('k_dept').className = !g || x ? 'ok' : 'warn'; $('k_box').classList.toggle('hide', !x); renderGI();
+}
+$('k_gi').oninput = setGI;
+/* nomor yang belum dikenal dicek ulang ke spreadsheet */
+$('k_gi').onchange = async () => { const g = val('k_gi'); if (g && !gi && U && await muat() && val('k_gi') === g) setGI(); };
+$('k_gi').onkeydown = async e => { if (e.key !== 'Enter') return; e.preventDefault(); if (!gi) await $('k_gi').onchange(); if (gi) $('k_scan').querySelector('input').focus(); };
 pemilih('k_scan', b => {
+  if (!gi) return toast('Isi nomor GI dulu', false);
+  const x = gi.items.find(i => i[0] === b.kode);
+  if (!x) return toast(b.nama + ' tidak diminta di GI ini', false);
   if (b.kunci) return toast(b.nama + ' sedang dalam stock opname', false);
   if (b.stok === '') return toast('Stok ' + b.nama + ' belum diisi. Minta admin.', false);
-  const x = keranjang.find(i => i.b.kode === b.kode);
-  if (x) x.q = String(+(Number(String(x.q).replace(',', '.')) + 1).toFixed(3)); else keranjang.push({b, q: '1'});
-  renderKeranjang(); toast(b.nama + ' ditambahkan');
+  if (!(b.stok > 0)) return toast('Stok ' + b.nama + ' habis', false);
+  if (gk[b.kode] !== undefined) toast(b.nama + ' sudah di-scan. Ubah jumlahnya di daftar bila perlu.');
+  else { gk[b.kode] = String(Math.min(x[1], b.stok)); refK = ''; toast(b.nama + (b.stok < x[1] ? ': stok hanya ' + b.stok : ' siap keluar'), b.stok >= x[1]); }
+  renderGI();
 }, {kode: true});
-function renderKeranjang() {
-  $('k_list').innerHTML = keranjang.map((x, i) => `<div class="it"><div><b>${esc(x.b.nama)}</b><small>${esc(x.b.kode)} | stok ${esc(teksStok(x.b))}</small></div><input inputmode="decimal" aria-label="Jumlah" value="${esc(x.q)}" data-i="${i}"><button class="b r s" data-a="hapusK" data-i="${i}">Hapus</button></div>`).join('') || '<div class="it">Belum ada barang</div>';
+function renderGI() {
+  $('k_list').innerHTML = !gi ? '' : gi.items.map(([k, sisa]) => {
+    const b = byKode[k.toUpperCase()];
+    if (!b) return `<div class="it"><div><b class="m">${esc(k)}</b><small class="warn">Item code belum terdaftar di sheet Material</small></div></div>`;
+    const ya = gk[k] !== undefined;
+    return `<div class="it"${ya ? ' style="background:var(--soft)"' : ''}><div><b>${esc(b.nama)}</b><small class="m">${esc(k)} | ${esc(b.lok || 'tanpa lokasi')}</small><small>Diminta <b>${sisa} ${esc(b.sat)}</b> | stok ${esc(teksStok(b))}</small></div>` +
+      (ya ? `<input inputmode="decimal" aria-label="Jumlah keluar" value="${esc(gk[k])}" data-k="${esc(k)}"><button class="b r s" data-a="hapusK" data-k="${esc(k)}">Batal</button>` : '<small>Belum di-scan</small>') + '</div>';
+  }).join('');
 }
-$('k_list').oninput = e => { keranjang[e.target.dataset.i].q = e.target.value; };
-function pilihM(b) { mSel = b; $('m_item').classList.remove('hide'); $('m_item').innerHTML = petunjuk(b); $('m_qty').focus(); }
+$('k_list').oninput = e => { gk[e.target.dataset.k] = e.target.value; refK = ''; };
+const SATUAN = ['pcs', 'meter', 'set', 'kg', 'gram', 'liter', 'botol', 'kaleng', 'roll', 'box', 'pack', 'lembar', 'batang', 'pasang', 'sak'];
+/* satuan dipilih sekali; sesudahnya mengikuti data barang supaya stok tidak tercampur */
+function isiSatuan(sat) {
+  $('m_sat').innerHTML = (sat ? [sat] : ['', ...SATUAN]).map(x => `<option value="${esc(x)}">${esc(x || 'Pilih satuan')}</option>`).join('');
+  $('m_sat').disabled = !!sat;
+}
+isiSatuan('');
+function pilihM(b) { mSel = b; $('m_item').classList.remove('hide'); $('m_item').innerHTML = petunjuk(b); isiSatuan(b.sat); $('m_qty').focus(); }
 pemilih('m_cari', pilihM);
-pemilih('d_cari', b => { $('d_item').classList.remove('hide'); $('d_item').innerHTML = petunjuk(b); renderDenah(b.lok); });
-pemilih('c_cari', b => { cSel = b; $('c_item').classList.remove('hide'); $('c_item').innerHTML = petunjuk(b); $('c_qty').focus(); });
+const POLA = /^RM\d\d-(\d\d-\d\d-[A-Z]|NR(-L)?)$/;
+/* kotak scan/ketik label rak */
+function kotakRak(id, hint, cb) {
+  $(id).innerHTML = `<div class="row"><input class="m" autocomplete="off" autocapitalize="characters" aria-label="${hint}" placeholder="${hint}"><button type="button" class="b g">OK</button><button type="button" class="b">Scan</button></div>`;
+  const i = $(id).querySelector('input'), b = $(id).querySelectorAll('button');
+  b[0].onclick = () => cb(i.value.trim().toUpperCase(), i); b[1].onclick = () => scan(t => cb(t.toUpperCase(), i));
+  i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); b[0].onclick(); } };
+}
+function setCari(m, diam) {
+  $('d_mode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === m));
+  $('d_cari').classList.toggle('hide', m !== 'produk'); $('d_rak').classList.toggle('hide', m !== 'rak');
+  $('d_item').classList.add('hide'); $('d_isi').innerHTML = ''; dSel = null;
+  if (!diam) $(m === 'rak' ? 'd_rak' : 'd_cari').querySelector('input').focus();
+}
+$('d_mode').onclick = e => { if (e.target.dataset.v) { setCari(e.target.dataset.v); renderDenah(); } };
+function lihatProduk(b) {
+  setCari('produk', true); dSel = b; $('d_item').classList.remove('hide');
+  $('d_item').innerHTML = petunjuk(b) + '<h3>Pindah ke rak lain</h3><div id="d_pindah"></div>';
+  kotakRak('d_pindah', 'Scan / ketik rak baru', pindah); renderDenah(b.lok);
+}
+async function pindah(l, inp) {
+  const b = dSel; if (!b) return;
+  if (!POLA.test(l)) return toast('Format rak: RM17-01-01-A atau RM17-NR', false);
+  if (!confirm('Pindahkan ' + b.nama + '\n' + (b.lok || 'tanpa lokasi') + ' ke ' + l + '?' + (lokasiList().includes(l) ? '' : '\n\nRak ini belum berisi barang lain. Pastikan kodenya benar.'))) return;
+  inp.disabled = true; const r = await kirim('pindah', {kode: b.kode, lokasi: l}); inp.disabled = false;
+  if (r.ok && await muat()) lihatProduk(byKode[b.kode.toUpperCase()]);
+}
+function lihatRak(l, inp) {
+  if (inp) inp.value = '';
+  if (!POLA.test(l)) { const x = temukan(l); return x.b ? lihatProduk(x.b) : toast(l ? l + ' bukan label rak' : 'Scan atau ketik kode rak', false); }
+  const isi = barang.filter(b => b.lok === l);
+  setCari('rak', true); renderDenah(l);
+  $('d_isi').innerHTML = `<div class="tag" style="margin-top:12px">${esc(l)}</div><small>${isi.length} produk di rak ini</small><div class="list">${isi.map(b => `<button class="it" data-a="lihat" data-k="${esc(b.kode)}"><div><b>${esc(b.nama)}</b><small class="m">${esc(b.kode)}</small></div><small>${esc(teksStok(b))}</small></button>`).join('') || '<div class="it">Rak ini kosong</div>'}</div>`;
+}
+pemilih('d_cari', lihatProduk, {rak: lihatRak});
+kotakRak('d_rak', 'Scan / ketik kode rak', lihatRak);
 pemilih('b_cari', isiBarang, {});
 
 /* ---------- stok & riwayat ---------- */
@@ -349,7 +402,7 @@ const tanda = n => n > 0 ? '+' + n : String(n);
 function renderRiwayat() {
   const l = saringRiwayat(); $('h_n').textContent = l.length + ' transaksi' + (l.length > 300 ? ' (300 terbaru ditampilkan)' : '');
   $('h_tab').innerHTML = '<tr><th>Tanggal, jam</th><th>Jenis</th><th>Operator</th><th>No GI</th><th>Departemen</th><th>Nama produk</th><th>Item code</th><th>Qty</th></tr>' +
-    l.slice(0, 300).map(r => `<tr><td>${esc(r[0].slice(0, 16))}</td><td>${esc(r[1])}<small>${esc(r[8])}</small></td><td>${esc(r[2])}</td><td>${esc(r[3] || '-')}</td><td>${esc(r[4] || '-')}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td><td><b>${tanda(r[7])}</b></td></tr>`).join('');
+    l.slice(0, 300).map(r => `<tr><td>${esc(r[0].slice(0, 16))}</td><td>${esc(r[1])}<small>${esc(r[8])}</small></td><td>${esc(r[2])}</td><td>${esc(r[3] || '-')}</td><td>${esc(r[4] || '-')}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td><td><b>${r[1] === 'Pindah' ? '-' : tanda(r[7]) + ' ' + esc(r[9])}</b></td></tr>`).join('');
 }
 ['h_a', 'h_b', 'h_j', 'h_q'].forEach(i => $(i).oninput = renderRiwayat);
 
@@ -361,26 +414,26 @@ function renderOpname() {
   if (!ops) return; const s = ops.buka.find(x => x.id === opId);
   if (s) return renderSesi(s);
   const lok = lokasiList(), opsi = [...new Set(lok.map(l => /-NR/.test(l) ? l : l.slice(0, 7)))].concat(lok.filter(l => !/-NR/.test(l)));
-  $('o_isi').innerHTML = (U.admin ? `<div class="card"><h2>Buka sesi opname</h2><div class="row"><select id="o_lok" aria-label="Lokasi">${opsi.map(l => `<option value="${l}">${l.length === 7 && !/NR/.test(l) ? 'Seluruh rak ' + l : l}</option>`).join('')}</select><button class="b" data-a="opBuka">Buka</button></div><small style="margin-top:6px">Barang di lokasi ini tidak bisa keluar masuk sampai sesi selesai.</small></div>` : '') +
+  $('o_isi').innerHTML = (U.awas ? `<div class="card"><h2>Buka sesi opname</h2><div class="row"><select id="o_lok" aria-label="Lokasi">${opsi.map(l => `<option value="${l}">${l.length === 7 && !/NR/.test(l) ? 'Seluruh rak ' + l : l}</option>`).join('')}</select><button class="b" data-a="opBuka">Buka</button></div><small style="margin-top:6px">Barang di lokasi ini tidak bisa keluar masuk sampai sesi selesai.</small></div>` : '') +
     `<div class="card"><h2>Sesi berjalan</h2><div class="list">${ops.buka.map(x => `<button class="it" data-a="opPilih" data-id="${x.id}"><div><b>${esc(x.lokasi)}</b><small>Dibuka ${esc(x.dibuka.slice(0, 16))} | ${x.rows.filter(r => r.st === 'selesai').length} dari ${x.rows.length} selesai</small></div><span class="b g s">Hitung</span></button>`).join('') || '<div class="it">Tidak ada sesi opname</div>'}</div></div>` +
     `<div class="card"><h2>Hasil sebelumnya</h2><div class="wrap"><table class="t"><tr><th>Selesai</th><th>Lokasi</th><th>Dihitung</th><th>Akurasi</th></tr>${ops.lalu.map(l => `<tr><td>${esc(l.selesai.slice(0, 16))}</td><td>${esc(l.lokasi)}</td><td>${l.dihitung} dari ${l.total}</td><td>${l.banding ? (l.cocok / l.banding * 100).toFixed(1).replace('.', ',') + '%' : 'stok awal'}</td></tr>`).join('') || '<tr><td colspan="4">Belum ada</td></tr>'}</table></div></div>`;
 }
 function renderSesi(s) {
   const n = k => s.rows.filter(r => r.st === k).length, ur = {ulang: 0, belum: 1, selesai: 2};
-  const st = r => r.st === 'belum' ? 'Belum dihitung' : r.st === 'selesai' ? '<span class="ok">Selesai</span>' : `<span class="warn">Hitung ulang${r.saya && !U.admin ? ' oleh orang lain' : ''}</span>`;
-  const beda = U.admin ? s.rows.filter(r => r.hitung !== null && r.sistem !== '' && r.hitung !== r.sistem) : [];
+  const st = r => r.st === 'belum' ? 'Belum dihitung' : r.st === 'selesai' ? '<span class="ok">Selesai</span>' : `<span class="warn">Hitung ulang${r.saya && !U.awas ? ' oleh orang lain' : ''}</span>`;
+  const beda = U.awas ? s.rows.filter(r => r.hitung !== null && r.sistem !== '' && r.hitung !== r.sistem) : [];
   oSel = null;
   $('o_isi').innerHTML = `<div class="card"><div class="row"><h2 style="flex:1;margin:0">Opname ${esc(s.lokasi)}</h2><button class="b g s" data-a="opKembali">Kembali</button></div><small>${n('selesai')} selesai, ${n('ulang')} hitung ulang, ${n('belum')} belum</small>
    <div id="o_scan" style="margin-top:10px"></div><div id="o_form" class="info hide"></div>
    <div class="list">${[...s.rows].sort((a, b) => ur[a.st] - ur[b.st] || a.lokasi.localeCompare(b.lokasi)).map(r => `<button class="it" data-a="opItem" data-k="${esc(r.kode)}"><div><b>${esc(r.nama)}</b><small>${esc(r.kode)} | ${esc(r.lokasi)}</small></div><small>${st(r)}</small></button>`).join('')}</div></div>` +
-   (U.admin ? `<div class="card"><h2>Tinjau selisih</h2><div class="wrap"><table class="t"><tr><th>Barang</th><th>Sistem</th><th>Fisik</th><th>Selisih</th><th>Alasan</th></tr>${beda.map(r => `<tr><td>${esc(r.nama)}<small>${esc(r.kode)} | ${esc(r.oleh)}</small></td><td>${r.sistem}</td><td>${r.hitung}</td><td><b>${tanda(+(r.hitung - r.sistem).toFixed(3))}</b></td><td>${r.st === 'ulang' ? '<span class="warn">Menunggu hitung ulang</span>' : `<select data-alasan="${esc(r.kode)}" aria-label="Alasan"><option value="">Pilih</option>${ALASAN.map(a => `<option>${a}</option>`).join('')}</select>`}</td></tr>`).join('') || '<tr><td colspan="5">Tidak ada selisih sejauh ini</td></tr>'}</table></div>
+   (U.awas ? `<div class="card"><h2>Tinjau selisih</h2><div class="wrap"><table class="t"><tr><th>Barang</th><th>Sistem</th><th>Fisik</th><th>Selisih</th><th>Alasan</th></tr>${beda.map(r => `<tr><td>${esc(r.nama)}<small>${esc(r.kode)} | ${esc(r.oleh)}</small></td><td>${r.sistem}</td><td>${r.hitung}</td><td><b>${tanda(+(r.hitung - r.sistem).toFixed(3))}</b></td><td>${r.st === 'ulang' ? '<span class="warn">Menunggu hitung ulang</span>' : `<select data-alasan="${esc(r.kode)}" aria-label="Alasan"><option value="">Pilih</option>${ALASAN.map(a => `<option>${a}</option>`).join('')}</select>`}</td></tr>`).join('') || '<tr><td colspan="5">Tidak ada selisih sejauh ini</td></tr>'}</table></div>
     <button class="b full" data-a="opSelesai">Setujui dan selesaikan</button><button class="b r full" data-a="opBatal">Batalkan sesi</button></div>` : '');
   pemilih('o_scan', b => opItem(b.kode), {kode: true});
 }
 function opItem(kode) {
   const s = ops.buka.find(x => x.id === opId), r = s && s.rows.find(x => x.kode === kode);
   if (!r) { const b = byKode[kode.toUpperCase()]; return toast('Barang ini terdaftar di ' + ((b && b.lok) || 'lokasi lain') + ', bukan di sesi ini', false); }
-  if (r.st === 'ulang' && r.saya && !U.admin) return toast('Hitung ulang harus oleh orang lain', false);
+  if (r.st === 'ulang' && r.saya && !U.awas) return toast('Hitung ulang harus oleh orang lain', false);
   oSel = kode; $('o_form').classList.remove('hide');
   $('o_form').innerHTML = `<b>${esc(r.nama)}</b><small>${esc(r.kode)} | ${esc(r.lokasi)}</small><div class="row" style="margin-top:8px"><input id="o_qty" inputmode="decimal" placeholder="Jumlah fisik" aria-label="Jumlah fisik" autocomplete="off"><button class="b" data-a="opSimpan">Simpan</button></div>`;
   $('o_qty').onkeydown = e => { if (e.key === 'Enter') $('o_form').querySelector('[data-a]').click(); };
@@ -397,10 +450,10 @@ $('b_mode').onclick = e => { if (e.target.dataset.v) setMode(e.target.dataset.v)
 function isiBarang(b) { $('b_kode').value = b.kode; $('b_nama').value = b.nama; $('b_sat').value = b.sat; $('b_lok').value = b.lok; $('b_bar').value = b.bar; }
 let opr = [];
 async function muatAdmin() {
-  renderDept(); const r = await api('operatorList'); if (!r.ok) return; opr = r.rows;
-  $('p_list').innerHTML = opr.map((o, i) => `<div class="it"><div><b>${esc(o.nama)}</b><small>${esc(o.peran)} | ${esc(o.status)}</small></div><button class="b g s" data-a="resetPw" data-i="${i}">Reset password</button>${o.nama === U.nama ? '' : `<button class="b ${o.status === 'Aktif' ? 'r' : 'g'} s" data-a="statusOp" data-i="${i}">${o.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}</button>`}</div>`).join('');
+  const r = await api('operatorList'); if (!r.ok) return; opr = r.rows;
+  $('p_list').innerHTML = opr.map((o, i) => `<div class="it" style="flex-wrap:wrap"><div style="min-width:120px"><b>${esc(o.nama)}</b><small>${esc(o.status)}</small></div>${o.nama === U.nama ? '<small>Admin</small>' : `<select data-peran="${i}" aria-label="Peran" style="width:auto;padding:6px">${['Operator', 'Supervisor', 'Admin'].map(p => `<option${p === o.peran ? ' selected' : ''}>${p}</option>`).join('')}</select>`}<button class="b g s" data-a="resetPw" data-i="${i}">Reset password</button>${o.nama === U.nama ? '' : `<button class="b ${o.status === 'Aktif' ? 'r' : 'g'} s" data-a="statusOp" data-i="${i}">${o.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}</button>`}</div>`).join('');
 }
-function renderDept() { $('g_list').innerHTML = dept.map(d => `<div class="it"><div><b>${esc(d.kode)}</b><small>${esc(d.nama)}</small></div></div>`).join('') || '<div class="it">Tidak ada GI yang siap dikeluarkan</div>'; }
+$('p_list').onchange = async e => { const o = opr[e.target.dataset.peran]; if (o) { await kirim('operator', {...o, peran: e.target.value}); await muatAdmin(); } };
 
 /* ---------- semua tombol ---------- */
 const A = {
@@ -410,35 +463,33 @@ const A = {
     await kirim('password', {lama, baru});
   },
   tutupScan,
-  hapusK(d) { keranjang.splice(d.i, 1); renderKeranjang(); },
+  hapusK(d) { delete gk[d.k]; refK = ''; renderGI(); },
   async simpanKeluar() {
-    if (!val('k_gi')) return toast('Isi nomor GI dulu', false);
-    if (!keranjang.length) return toast('Scan barang dulu', false);
+    if (!gi) return toast('Isi nomor GI dulu', false);
+    const ks = Object.keys(gk); if (!ks.length) return toast('Scan barang dulu', false);
+    const n = gi.items.filter(([k, q]) => gk[k] === undefined || Number(String(gk[k]).replace(',', '.')) < q).length;
+    if (n && !confirm(n + ' barang belum diambil penuh. Sisanya tetap bisa diambil dengan GI ini. Simpan?')) return;
     refK = refK || uid();
-    const r = await kirim('keluar', {ref: refK, manual: val('k_man'), gi: val('k_gi'), items: keranjang.map(x => ({kode: x.b.kode, qty: x.q}))});
+    const r = await kirim('keluar', {ref: refK, manual: val('k_man'), gi: gi.no, items: ks.map(k => ({kode: k, qty: gk[k]}))});
     if (r.jaringan) return; refK = '';
-    if (r.ok) { keranjang = []; $('k_gi').value = $('k_man').value = ''; $('k_dept').textContent = ''; $('k_denah').innerHTML = ''; renderKeranjang(); await muat(); }
+    if (r.ok) { gk = {}; gi = null; $('k_gi').value = $('k_man').value = ''; setGI(); await muat(); }
   },
   async simpanMasuk() {
     if (!mSel) return toast('Pilih barang dulu', false);
+    if (!val('m_sat')) return toast('Pilih satuan dulu', false);
     refM = refM || uid();
-    const r = await kirim('masuk', {ref: refM, kode: mSel.kode, qty: val('m_qty'), manual: val('m_man'), ket: val('m_ket'), exp: val('m_exp')});
+    const r = await kirim('masuk', {ref: refM, kode: mSel.kode, qty: val('m_qty'), manual: val('m_man'), satuan: val('m_sat'), exp: val('m_exp')});
     if (r.jaringan) return; refM = '';
-    if (r.ok) { mSel = null; $('m_item').classList.add('hide'); $('m_qty').value = $('m_exp').value = $('m_man').value = ''; await muat(); }
+    if (r.ok) { mSel = null; isiSatuan(''); $('m_item').classList.add('hide'); $('m_qty').value = $('m_exp').value = $('m_man').value = ''; await muat(); }
   },
-  gedung(d) { gedung = d.g; $('d_item').classList.add('hide'); renderDenah(); },
-  isiLokasi(d, el) {
-    if (!$('lokasi').classList.contains('on')) return;
-    const l = barang.filter(b => b.lok === d.l);
-    $('d_denah').querySelectorAll('.hi').forEach(x => x.classList.remove('hi')); el.classList.add('hi');
-    $('d_isi').innerHTML = `<h3>${esc(d.l)}: ${l.length} barang</h3><div class="list">${l.map(b => `<div class="it"><div><b>${esc(b.nama)}</b><small>${esc(b.kode)} | stok ${esc(teksStok(b))}</small></div></div>`).join('')}</div>`;
-    $('d_isi').scrollIntoView({block: 'nearest'});
-  },
+  gedung(d) { gedung = d.g; renderDenah(); },
+  isiLokasi(d) { lihatRak(d.l); $('d_mode').scrollIntoView({block: 'center'}); },
+  lihat(d) { lihatProduk(byKode[d.k.toUpperCase()]); },
   async muatUlang() { if (await muat()) toast('Data diperbarui'); },
   muatRiwayat,
   unduh() {
     const q = s => { s = String(s); if (/^[=+@]|^-(?!\d)/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const t = [['Waktu', 'Jenis', 'Operator', 'No GI', 'Departemen', 'Nama Produk', 'Item Code', 'Qty', 'Keterangan'], ...saringRiwayat()].map(r => r.map(q).join(';')).join('\r\n');
+    const t = [['Waktu', 'Jenis', 'Operator', 'No GI', 'Departemen', 'Nama Produk', 'Item Code', 'Qty', 'Keterangan', 'Satuan'], ...saringRiwayat()].map(r => r.map(q).join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + t], {type: 'text/csv'})); a.download = 'riwayat_store.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   },
   async opBuka() { const r = await kirim('opnameBuka', {lokasi: val('o_lok')}); if (r.ok) { await muat(); await muatOpname(); } },
@@ -464,20 +515,12 @@ const A = {
     if (baru && !bar) { antri.push({t: 'material', k: r.kode, n: nama, q: 1}); toast(nama + ' terdaftar. Barcode-nya masuk antrian di tab Label.'); }
     setMode(bMode); await muat();
   },
-  async simpanKoreksi() {
-    if (!cSel) return toast('Pilih barang dulu', false);
-    refC = refC || uid();
-    const r = await kirim('koreksi', {ref: refC, kode: cSel.kode, qty: val('c_qty'), alasan: val('c_al')}); if (r.jaringan) return; refC = '';
-    if (r.ok) { cSel = null; $('c_item').classList.add('hide'); $('c_qty').value = $('c_al').value = ''; await muat(); }
-  },
   async operatorBaru() {
     const r = await kirim('operator', {baru: true, nama: val('p_nama'), password: $('p_pw').value, peran: val('p_peran'), status: 'Aktif'});
     if (r.ok) { $('p_nama').value = $('p_pw').value = ''; await muatAdmin(); }
   },
   async resetPw(d) { const o = opr[d.i], p = prompt('Password baru untuk ' + o.nama + ' (minimal 6 karakter)'); if (p) await kirim('operator', {...o, password: p}); },
   async statusOp(d) { const o = opr[d.i], r = await kirim('operator', {...o, status: o.status === 'Aktif' ? 'Nonaktif' : 'Aktif'}); if (r.ok) await muatAdmin(); },
-  async simpanGI() { const r = await kirim('gi', {kode: val('g_kode'), nama: val('g_nama')}); if (r.ok) { $('g_kode').value = $('g_nama').value = ''; if (await muat()) renderDept(); } },
-  cetakForm() { siapkanForm(); window.print(); }
 };
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
@@ -487,7 +530,7 @@ function buka(t) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === t));
   $('main').classList.toggle('lebar', ['lokasi', 'stok', 'riwayat', 'label'].includes(t));
-  ({lokasi: () => renderDenah(), riwayat: muatRiwayat, opname: muatOpname, stok: muat, label: () => { renderHasil(); renderL(); }, admin: muatAdmin}[t] || (() => {}))();
+  ({lokasi: () => setCari('produk', true) || renderDenah(), riwayat: muatRiwayat, opname: muatOpname, stok: muat, label: () => { renderHasil(); renderL(); }, admin: muatAdmin}[t] || (() => {}))();
 }
 $('nav').onclick = e => { if (e.target.dataset.t) buka(e.target.dataset.t); };
 
@@ -512,7 +555,7 @@ function renderHasil() {
 function renderL() {
   ['jenis', 'ukuran', 'kertas'].forEach(g => $(g).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S[g])));
   const c = antri.find(r => r.t === S.jenis) || dataL()[0]; $('pv').innerHTML = c ? label(c, S.ukuran) : '';
-  const t = antri.reduce((a, r) => a + r.q, 0), per = S.ukuran === 's10' ? 10 : 36;
+  const t = antri.reduce((a, r) => a + r.q, 0), per = S.ukuran === 's10' ? 10 : 21;
   $('jml').textContent = 'Antrian cetak' + (t ? `: ${t} label` + (S.kertas === 'a4' ? `, ${Math.ceil(t / per)} lembar A4` : '') : '');
   $('antrian').innerHTML = antri.map((r, i) => `<div class="it"><div><b>${esc(r.k)}</b><small>${esc(r.n)}</small></div><input type="number" min="1" max="999" value="${r.q}" data-i="${i}" aria-label="Jumlah label"><button class="b r s" data-i="${i}">Hapus</button></div>`).join('') || '<div class="it">Antrian kosong</div>';
   $('print').disabled = $('kosong').disabled = !antri.length;
@@ -528,20 +571,16 @@ $('kosong').onclick = () => { antri = []; renderL(); };
 const gaya = document.head.appendChild(document.createElement('style'));
 function siapkan() {
   const l = []; antri.forEach(r => { const h = label(r, S.ukuran); for (let i = 0; i < r.q; i++) l.push(h); });
-  const roll = S.kertas === 'roll', per = roll ? 1 : S.ukuran === 's10' ? 10 : 36; let h = '';
+  const roll = S.kertas === 'roll', per = roll ? 1 : S.ukuran === 's10' ? 10 : 21; let h = '';
   for (let i = 0; i < l.length; i += per) h += `<div class="pg${roll ? ' roll' : ''}">${l.slice(i, i + per).join('')}</div>`;
-  gaya.textContent = roll ? `@page{size:${S.ukuran === 's10' ? '100mm 50mm' : '50mm 30mm'};margin:0}` : '@page{size:A4;margin:8mm 5mm}';
+  gaya.textContent = roll ? `@page{size:${S.ukuran === 's10' ? '100mm 50mm' : '60mm 40mm'};margin:0}` : '@page{size:A4;margin:8mm 5mm}';
   $('cetak').innerHTML = h;
-}
-function siapkanForm() {
-  const k = ['No', 'Tanggal', 'Jam', 'Keluar / Masuk', 'No GI / No PO', 'Item code', 'Nama barang', 'Qty', 'Operator', 'Sudah diinput (paraf)'], w = [8, 24, 16, 22, 36, 28, 70, 16, 30, 27];
-  gaya.textContent = '@page{size:A4 landscape;margin:10mm}';
-  $('cetak').innerHTML = `<div class="fm"><h1>Form Manual Barang Keluar dan Masuk</h1><p>Dipakai hanya saat internet atau sistem bermasalah. Input ke sistem segera setelah pulih, urut dari baris pertama.</p><table><colgroup>${w.map(x => `<col style="width:${x}mm">`).join('')}</colgroup><tr>${k.map(x => `<th>${x}</th>`).join('')}</tr>${Array.from({length: 14}, (_, i) => `<tr><td>${i + 1}</td>${'<td></td>'.repeat(9)}</tr>`).join('')}</table><p>Sistem bermasalah mulai: ____________________ sampai: ____________________ &nbsp;&nbsp; Diperiksa admin: ____________________</p></div>`;
 }
 $('print').onclick = () => { siapkan(); window.print(); };
 
 /* ---------- mulai ---------- */
-setMode('baru');
+setMode('baru'); setCari('produk', true);
+$('b_satl').innerHTML = SATUAN.map(x => `<option value="${x}">`).join('');
 try { $('l_list').innerHTML = JSON.parse(localStorage.getItem('ops') || '[]').map(n => `<option value="${esc(n)}">`).join(''); } catch (e) {}
 if (!API) $('l_msg').textContent = 'Alamat server belum diisi. Tempel URL Apps Script di const API.';
 else if (ambil('tok')) { U = {token: ambil('tok')}; mulai(); }
