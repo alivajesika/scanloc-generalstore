@@ -152,7 +152,7 @@ button.it{width:100%;text-align:left;background:none;border-width:0 0 1px;font:i
 
 <script>
 /* ===== Tempel URL web app Apps Script di antara tanda petik ===== */
-const API = '';
+const API = 'https://script.google.com/macros/s/AKfycbwLJWss9UvfRa2SL9AIRm-uy68SHQBvrCy_Mvnq3zcSAeHjo8ikwaJg2xk-tErrqJ_daA/exec';
 
 const IDLE = 10 * 60 * 1000;
 let U = null, barang = [], byKode = {}, byBar = {}, dept = [], riw = [], ops = null, opId = null;
